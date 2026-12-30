@@ -1,0 +1,10 @@
+# Tous les jours à 3 h. Si la machine était éteinte, la sauvegarde part au démarrage suivant.
+[Unit]
+Description=Sauvegarde quotidienne de la base Accessi'Lieux
+
+[Timer]
+OnCalendar=*-*-* 03:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

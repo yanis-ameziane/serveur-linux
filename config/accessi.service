@@ -1,0 +1,24 @@
+# Service principal : lance l'API et la relance si elle s'arrête
+[Unit]
+Description=API Accessi'Lieux
+After=network.target
+
+[Service]
+User=accessi
+Group=accessi
+WorkingDirectory=/opt/accessi/source/Backend
+EnvironmentFile=/etc/accessi/accessi.env
+ExecStart=/opt/accessi/venv/bin/gunicorn --bind 127.0.0.1:5000 --workers 2 --preload app:app
+Restart=on-failure
+RestartSec=3
+
+# Le service ne peut écrire que dans /var/lib/accessi
+StateDirectory=accessi
+StateDirectoryMode=0750
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

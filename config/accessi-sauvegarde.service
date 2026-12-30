@@ -1,0 +1,9 @@
+# Lance une sauvegarde, une seule fois. C'est le timer qui décide quand.
+[Unit]
+Description=Sauvegarde de la base Accessi'Lieux
+
+[Service]
+Type=oneshot
+User=accessi
+Group=accessi
+ExecStart=/usr/local/sbin/accessi-sauvegarde
